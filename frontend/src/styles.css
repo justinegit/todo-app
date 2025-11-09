@@ -1,0 +1,296 @@
+/* styles.css - All styling for the app */
+/* Easy to modify: Change colors, fonts, sizes, and layout here */
+
+:root {
+  /* Colors - Easy to modify: Change these values to change the app's color scheme */
+  --bg: #0f172a;
+  --panel: #111827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --accent: #22d3ee;
+  --accent-2: #60a5fa;
+  --red: #ef4444;
+  --green: #10b981;
+  
+  /* Spacing - Easy to modify: Change spacing sizes */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  
+  /* Border radius - Easy to modify: Change rounded corners */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+/* Reset and base styles */
+* { 
+  box-sizing: border-box; 
+}
+
+html, body, #root { 
+  height: 100%; 
+  margin: 0;
+}
+
+body {
+  background: radial-gradient(1200px 800px at 0% 0%, #0b1223, var(--bg));
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, 
+               Noto Sans, 'Apple Color Emoji', 'Segoe UI Emoji';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container - Easy to modify: Change max-width or padding */
+.container {
+  max-width: 720px;
+  margin: var(--spacing-xl) auto;
+  padding: 0 var(--spacing-md);
+}
+
+/* Header - Easy to modify: Change header styling */
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Panel - Easy to modify: Change card/panel appearance */
+.panel {
+  background: linear-gradient(180deg, #0f162a 0%, var(--panel) 100%);
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* Form - Easy to modify: Change input and button styling */
+.inputRow {
+  display: flex;
+  gap: 10px;
+  padding: 14px;
+  position: relative;
+}
+
+.inputRow input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  outline: none;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.inputRow input:focus {
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.1);
+}
+
+.inputRow input::placeholder { 
+  color: #94a3b8aa; 
+}
+
+.inputRow input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #0a0f1f;
+  border: none;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 14px;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
+}
+
+.button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error-message {
+  position: absolute;
+  bottom: -24px;
+  left: 14px;
+  color: var(--red);
+  font-size: 12px;
+}
+
+/* Task List - Easy to modify: Change list appearance */
+.list {
+  margin: 0;
+  padding: 8px 10px 12px;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-radius: var(--radius-md);
+  transition: background 0.2s ease;
+}
+
+.item:hover { 
+  background: rgba(255,255,255,0.03); 
+}
+
+.item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.itemTitle {
+  flex: 1;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.itemTitle.completed { 
+  text-decoration: line-through; 
+  color: #9aa6bd; 
+  opacity: 0.7;
+}
+
+.deleteBtn {
+  background: transparent;
+  color: var(--red);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.deleteBtn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--red);
+}
+
+/* Footer/Stats - Easy to modify: Change footer styling */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px 14px;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.percentage {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.status-text {
+  font-weight: 500;
+}
+
+/* Empty state - Easy to modify: Change empty state appearance */
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 32px 24px;
+}
+
+.empty p {
+  margin: 8px 0;
+}
+
+.empty.error-state {
+  color: var(--red);
+}
+
+/* Loading spinner - Easy to modify: Change loading animation */
+.loading-spinner {
+  border: 3px solid rgba(255,255,255,0.1);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.retry-btn {
+  margin-top: 12px;
+  font-size: 13px;
+  padding: 10px 16px;
+}
+
+/* Responsive design - Easy to modify: Adjust breakpoints */
+@media (max-width: 768px) {
+  .container {
+    margin: 24px auto;
+    padding: 0 12px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .brand {
+    font-size: 24px;
+  }
+  
+  .inputRow {
+    flex-direction: column;
+  }
+  
+  .button {
+    width: 100%;
+  }
+  
+  .footer {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+  }
+}
